@@ -381,7 +381,16 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
   .card h3{font-size:24px}
   .head h2{font-size:34px}
   .contact .wrap{padding-block:72px}
+  [id]{scroll-margin-top:112px}
+  .deepgrid,.gallery,.certs{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .deepgrid::-webkit-scrollbar,.gallery::-webkit-scrollbar,.certs::-webkit-scrollbar{display:none}
+  .deepgrid>*,.gallery>*{flex:0 0 86%;scroll-snap-align:start}
+  .certs>*{flex:0 0 62%;scroll-snap-align:start}
+  .deepgrid figure.wide,.deepgrid .ev{aspect-ratio:4/3}
+  .deepgrid .codecard{aspect-ratio:auto}
+  .swipe{display:block;margin:-4px 0 12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 }
+.swipe{display:none}
 </style>
 
 </head>
@@ -1205,6 +1214,11 @@ if (cv && hero) {
 
 <script>
 {
+/* phones: hint that rows of pictures swipe */
+document.querySelectorAll('.deepgrid,.gallery,.certs').forEach(g => {
+  const t = document.createElement('div'); t.className = 'swipe'; t.setAttribute('aria-hidden', 'true'); t.textContent = 'Swipe for more';
+  g.before(t);
+});
 /* phones: keep role and result in view, the rest one tap away */
 const keep = ['my role', 'result'];
 document.querySelectorAll('dl.facts').forEach((dl, i) => {
