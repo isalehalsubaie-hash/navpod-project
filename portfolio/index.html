@@ -290,10 +290,77 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--
 .flow .st b{display:block;color:var(--ink);font-size:17px}
 .flow .st span{color:var(--body);font-size:15px}
 @media (max-width:900px){.now .wrap{grid-template-columns:minmax(0,1fr);gap:10px}}
+
+/* ===== v3 look ===== */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--amber),#FFD48A,var(--scan))}
+.nav{transition:box-shadow .3s,background .3s}
+.nav.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.35);background:rgba(8,13,20,.94)}
+.nav ul a{position:relative;transition:color .2s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;background:var(--amber);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+.nav ul a:hover::after,.nav ul a.active::after{transform:scaleX(1)}
+.nav ul a.active{color:var(--ink)}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero .wrap{position:relative;z-index:2;min-height:min(88vh,860px)}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(60% 70% at 18% 45%,rgba(10,16,24,.92),rgba(10,16,24,.55) 60%,transparent),linear-gradient(180deg,transparent 70%,var(--ground))}
+.hero .mark{position:absolute;left:50%;bottom:-.18em;transform:translateX(-50%);z-index:1;font-family:var(--f-display);font-weight:800;font-size:clamp(90px,19vw,300px);line-height:1;letter-spacing:.02em;color:transparent;-webkit-text-stroke:1px rgba(242,169,59,.13);white-space:nowrap;pointer-events:none;user-select:none}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.hero h1 .w>span{display:inline-block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes rise{to{transform:none}}
+.hero .eyebrow,.hero p.lede,.hero .ctas{opacity:0;animation:fade .9s ease forwards}
+.hero .eyebrow{animation-delay:.05s}.hero p.lede{animation-delay:.75s}.hero .ctas{animation-delay:.95s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.headshot{position:relative;border:0;padding:2px;background:conic-gradient(from var(--ang),rgba(242,169,59,0) 0 55%,var(--amber) 75%,#FFE2A8 80%,rgba(242,169,59,0) 92%),var(--line);animation:spin 6s linear infinite,fade 1s .3s ease both;box-shadow:0 30px 90px -20px rgba(242,169,59,.28)}
+.headshot img{border-radius:5px 5px 0 0}
+.headshot figcaption{background:var(--panel);border-radius:0 0 5px 5px}
+@keyframes spin{to{--ang:360deg}}
+.headshot .hud{position:absolute;inset:14px 14px auto auto;display:flex;align-items:center;gap:7px;padding:5px 9px;border-radius:3px;background:rgba(7,12,18,.78);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;color:var(--scan);text-transform:uppercase}
+.headshot .hud i{width:7px;height:7px;border-radius:50%;background:var(--scan);box-shadow:0 0 0 0 rgba(111,211,199,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(111,211,199,0)}100%{box-shadow:0 0 0 0 rgba(111,211,199,0)}}
+.btn.primary{position:relative;overflow:hidden}
+.btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s}
+.btn.primary:hover::after{transform:translateX(120%)}
+.stat{position:relative}
+.stat .n.shine{background:linear-gradient(100deg,var(--amber) 30%,#FFF1CF 50%,var(--amber) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3.5s linear infinite}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+.ticker{border-bottom:1px solid var(--line);overflow:hidden;background:var(--ground);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker .track{display:flex;width:max-content;gap:0;animation:tick 38s linear infinite}
+.ticker:hover .track{animation-play-state:paused}
+.ticker span{font-family:var(--f-display);font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase;color:var(--body);padding:16px 26px;white-space:nowrap;display:flex;align-items:center;gap:26px}
+.ticker span::after{content:"";width:8px;height:8px;background:var(--amber);transform:rotate(45deg)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.spot{position:relative}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(242,169,59,.12),transparent 45%)}
+.spot:hover::after{opacity:1}
+.card:hover,.skill:hover,.cert:hover{border-color:rgba(242,169,59,.45)}
+.shot img,.card .thumb img,.cert img{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.shot:hover img,.card:hover .thumb img{transform:scale(1.05)}
+.head h2::after{content:"";display:block;height:4px;width:84px;margin-top:16px;background:linear-gradient(90deg,var(--amber),transparent);transition:width 1.1s .25s cubic-bezier(.2,.8,.2,1)}
+.js .head.pending h2::after{width:0}
+.case h3{background:linear-gradient(180deg,var(--ink) 60%,#9FB0C2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.log{position:relative}
+.log::after{content:"";position:absolute;left:-1px;top:0;width:2px;height:var(--fill,0%);background:linear-gradient(180deg,var(--amber),var(--scan));box-shadow:0 0 14px rgba(242,169,59,.6)}
+.log li::before{transition:background .4s,border-color .4s,box-shadow .4s;z-index:1}
+.log li.on::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 4px rgba(242,169,59,.18)}
+.contact{position:relative;overflow:hidden}
+.contact{background:radial-gradient(700px circle at 85% 20%,rgba(242,169,59,.13),transparent 70%)}
+.contact h2{font-size:clamp(56px,9vw,128px)!important;line-height:.9}
+.contact .wrap{position:relative}
+.totop{color:var(--muted);text-decoration:none}
+.totop:hover{color:var(--amber)}
+@media (max-width:900px){.hero .wrap{min-height:0}.hero::before{background:linear-gradient(180deg,rgba(10,16,24,.35),rgba(10,16,24,.88) 45%,var(--ground))}}
+@media (prefers-reduced-motion:reduce){
+  .hero h1 .w>span,.hero .eyebrow,.hero p.lede,.hero .ctas,.headshot{animation:none!important;opacity:1;transform:none}
+  .ticker .track,.stat .n.shine,.headshot .hud i{animation:none}
+  .progress{display:none}
+}
 </style>
 
 </head>
 <body>
+<div class="progress" aria-hidden="true"></div>
 <nav class="nav" aria-label="Main">
   <div class="wrap">
     <a class="brand" href="#top">SALEH<span>.</span>ALSUBAIE</a>
@@ -309,6 +376,8 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--
 </nav>
 
 <header class="hero" id="top">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="mark" aria-hidden="true">ALSUBAIE</div>
   <div class="wrap">
     <div>
       <div class="mono eyebrow">Mechanical Engineer · Riyadh, KSA</div>
@@ -322,7 +391,7 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--
     </div>
     <figure class="headshot">
       <img src="img/p01.jpg" alt="Portrait of Saleh Alsubaie" fetchpriority="high" decoding="async" width="400" height="400">
-      <figcaption><b>Saleh Alsubaie</b><span>Mechanical Engineer · IMSIU · Jan 2027</span></figcaption>
+      <span class="hud" aria-hidden="true"><i></i>Riyadh</span><figcaption><b>Saleh Alsubaie</b><span>Mechanical Engineer · IMSIU · Jan 2027</span></figcaption>
     </figure>
   </div>
 </header>
@@ -343,6 +412,8 @@ a:focus-visible,.btn:focus-visible,button:focus-visible{outline:2px solid var(--
     <div class="when">Jan 2027</div>
   </div>
 </div>
+
+<div class="ticker" aria-hidden="true"><div class="track"><span>Qiddiya · Fire and Life Safety</span><span>SAIF 2026 · Silver</span><span>Defensathon 2026 · 2nd place</span><span>JNH Systems</span><span>McKinsey Forward</span><span>Misk Leadership</span><span>Tuwaiq Academy · 5 programs</span><span>GACA Part 107</span><span>MBC FM guest</span><span>IMSIU · Jan 2027</span><span>Qiddiya · Fire and Life Safety</span><span>SAIF 2026 · Silver</span><span>Defensathon 2026 · 2nd place</span><span>JNH Systems</span><span>McKinsey Forward</span><span>Misk Leadership</span><span>Tuwaiq Academy · 5 programs</span><span>GACA Part 107</span><span>MBC FM guest</span><span>IMSIU · Jan 2027</span></div></div>
 
 <main>
 <section class="block" id="about">
@@ -778,7 +849,7 @@ r_dot = (p.c7*pb - p.c2*rb)*qb + p.c4*L_aero + p.c8*N_aero;</code></pre>
   </div>
 </section>
 
-<footer><div class="wrap mono"><span>Saleh Alsubaie · Riyadh</span><span>© 2026</span></div></footer>
+<footer><div class="wrap mono"><span>Saleh Alsubaie · Riyadh</span><a class="totop" href="#top">Back to top</a><span>© 2026</span></div></footer>
 
 <script>
 (function(){
@@ -931,7 +1002,7 @@ r_dot = (p.c7*pb - p.c2*rb)*qb + p.c4*L_aero + p.c8*N_aero;</code></pre>
     }
     var last=0,running=false;
     function loop(ts){
-      var dt=last?Math.min(0.05,(ts-last)/1000):0.016;last=ts;
+      var dt=last?Math.min(0.05,Math.max(0.004,(ts-last)/1000)):0.016;last=ts;
       step(dt);draw();
       if(!st.done) requestAnimationFrame(loop); else running=false;
     }
@@ -960,4 +1031,149 @@ r_dot = (p.c7*pb - p.c2*rb)*qb + p.c4*L_aero + p.c8*N_aero;</code></pre>
 })();
 </script>
 
+
+<script>
+{
+const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* headline: split into words that rise in */
+const h1 = document.querySelector('.hero h1');
+if (h1 && !reduce) {
+  let k = 0;
+  const wrapWords = node => {
+    [...node.childNodes].forEach(c => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const o = document.createElement('span'); o.className = 'w';
+          const s = document.createElement('span'); s.textContent = t;
+          s.style.animationDelay = (0.12 + k++ * 0.07) + 's';
+          o.appendChild(s); frag.appendChild(o);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1) wrapWords(c);
+    });
+  };
+  wrapWords(h1);
+}
+
+/* progress bar, nav shadow, active link, timeline fill */
+const bar = document.querySelector('.progress'), nav = document.querySelector('.nav');
+const log = document.querySelector('.log'), items = log ? [...log.children] : [];
+const links = [...document.querySelectorAll('.nav ul a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+let ticking = false;
+const onScroll = () => {
+  ticking = false;
+  const y = scrollY, H = document.documentElement.scrollHeight - innerHeight;
+  if (bar) bar.style.transform = 'scaleX(' + (H > 0 ? y / H : 0) + ')';
+  if (nav) nav.classList.toggle('scrolled', y > 10);
+  let cur = null;
+  secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = s; });
+  if (H > 0 && y >= H - 4) cur = secs[secs.length - 1];
+  links.forEach(a => a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur.id));
+  if (log) {
+    const r = log.getBoundingClientRect(), mid = innerHeight * 0.6;
+    const f = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+    log.style.setProperty('--fill', (f * 100) + '%');
+    items.forEach(li => li.classList.toggle('on', li.getBoundingClientRect().top + 20 < mid));
+  }
+};
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+
+/* stats: count up, shine on the medal */
+const stats = [...document.querySelectorAll('.stat .n')];
+stats.forEach(n => { if (!/\d/.test(n.textContent)) n.classList.add('shine'); });
+if ('IntersectionObserver' in window && !reduce) {
+  const statObs = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    statObs.unobserve(e.target);
+    const n = e.target, m = n.textContent.match(/^(\d+)(.*)$/);
+    if (!m) return;
+    const end = +m[1], suf = m[2], t0 = performance.now(), dur = 1400;
+    const step = t => { const p = Math.max(0, Math.min(1, (t - t0) / dur)), v = Math.round(end * (1 - Math.pow(1 - p, 3))); n.textContent = v + suf; if (p < 1) requestAnimationFrame(step); };
+    n.textContent = '0' + suf; requestAnimationFrame(step);
+  }), { threshold: 0.6 });
+  stats.forEach(n => statObs.observe(n));
+}
+
+/* spotlight that follows the pointer */
+document.querySelectorAll('.card,.skill,.flow .st,.cert,.pillar,.stat,.kpi').forEach(el => {
+  el.classList.add('spot');
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+/* hero field: blueprint grid, terrain lines, radar sweep with blips */
+const cv = document.getElementById('fx'), hero = document.querySelector('.hero'), shot = document.querySelector('.headshot');
+if (cv && hero) {
+  const cx = cv.getContext('2d');
+  let W = 0, H = 0, D = 1, run = true, px = 0, py = 0, tx = 0, ty = 0, t0 = performance.now();
+  const blips = Array.from({ length: 14 }, (_, i) => ({ a: (i * 2.399) % (Math.PI * 2), r: 0.35 + ((i * 0.618) % 0.6), hit: -9 }));
+  const size = () => {
+    const r = hero.getBoundingClientRect(); D = Math.min(devicePixelRatio || 1, 2);
+    W = r.width; H = r.height; cv.width = W * D; cv.height = H * D; cx.setTransform(D, 0, 0, D, 0, 0);
+  };
+  const center = () => {
+    if (!shot) return [W * 0.72, H * 0.45];
+    const a = shot.getBoundingClientRect(), b = hero.getBoundingClientRect();
+    return [a.left - b.left + a.width / 2, a.top - b.top + a.height * 0.42];
+  };
+  const draw = now => {
+    const t = (now - t0) / 1000;
+    px += (tx - px) * 0.05; py += (ty - py) * 0.05;
+    cx.clearRect(0, 0, W, H);
+    /* grid */
+    const g = 56, ox = (px * 18) % g, oy = (py * 18 + t * 6) % g;
+    cx.strokeStyle = 'rgba(147,163,180,0.07)'; cx.lineWidth = 1; cx.beginPath();
+    for (let x = -g + ox; x < W + g; x += g) { cx.moveTo(x, 0); cx.lineTo(x, H); }
+    for (let y = -g + oy; y < H + g; y += g) { cx.moveTo(0, y); cx.lineTo(W, y); }
+    cx.stroke();
+    /* terrain contour lines */
+    for (let i = 0; i < 12; i++) {
+      const base = H * (0.18 + i * 0.07);
+      cx.beginPath();
+      for (let x = 0; x <= W; x += 14) {
+        const y = base + Math.sin(x * 0.006 + t * 0.35 + i * 0.7) * 18 + Math.sin(x * 0.017 - t * 0.2 + i) * 7 + py * 10;
+        x ? cx.lineTo(x, y) : cx.moveTo(x, y);
+      }
+      cx.strokeStyle = 'rgba(111,211,199,' + (0.05 + (i % 3) * 0.015) + ')'; cx.stroke();
+    }
+    /* radar around the portrait */
+    const [rx, ry] = center(), R = Math.max(W, H) * 0.55;
+    cx.lineWidth = 1;
+    for (let k = 1; k <= 6; k++) { cx.beginPath(); cx.arc(rx, ry, R * k / 6, 0, Math.PI * 2); cx.strokeStyle = 'rgba(242,169,59,' + (0.17 - k * 0.018) + ')'; cx.stroke(); }
+    cx.beginPath(); cx.moveTo(rx - R, ry); cx.lineTo(rx + R, ry); cx.moveTo(rx, ry - R); cx.lineTo(rx, ry + R); cx.strokeStyle = 'rgba(242,169,59,0.06)'; cx.stroke();
+    const sw = (t * 0.9) % (Math.PI * 2);
+    const grd = cx.createConicGradient ? cx.createConicGradient(sw - 0.9, rx, ry) : null;
+    if (grd) {
+      grd.addColorStop(0, 'rgba(242,169,59,0)'); grd.addColorStop(0.14, 'rgba(242,169,59,0.22)'); grd.addColorStop(0.145, 'rgba(242,169,59,0)'); grd.addColorStop(1, 'rgba(242,169,59,0)');
+      cx.fillStyle = grd; cx.beginPath(); cx.arc(rx, ry, R, 0, Math.PI * 2); cx.fill();
+    }
+    blips.forEach(b => {
+      const d = ((sw - b.a) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      if (d < 0.05) b.hit = t;
+      const age = t - b.hit; if (age > 2.6) return;
+      const x = rx + Math.cos(b.a) * b.r * R, y = ry + Math.sin(b.a) * b.r * R, al = 1 - age / 2.6;
+      cx.fillStyle = 'rgba(242,169,59,' + (0.85 * al) + ')'; cx.fillRect(x - 3, y - 3, 6, 6);
+      cx.strokeStyle = 'rgba(242,169,59,' + (0.5 * al) + ')'; cx.strokeRect(x - 3 - age * 9, y - 3 - age * 9, 6 + age * 18, 6 + age * 18);
+    });
+    if (run && !reduce) requestAnimationFrame(draw);
+  };
+  size(); addEventListener('resize', size);
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5; });
+  if ('IntersectionObserver' in window) {
+    const heroObs = new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !run) { run = true; requestAnimationFrame(draw); } run = v; });
+    heroObs.observe(hero);
+  }
+  requestAnimationFrame(draw);
+}
+}
+</script>
 </body></html>
