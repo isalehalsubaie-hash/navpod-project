@@ -356,6 +356,43 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
   .ticker .track,.stat .n.shine,.headshot .hud i{animation:none}
   .progress{display:none}
 }
+
+/* ===== v4 phone pass ===== */
+.more-btn{display:none}
+@media (max-width:560px){
+  .diagram{overflow:visible}
+  .diagram svg{min-width:0}
+  .codecard{overflow:hidden}
+  .codecard pre{white-space:pre-wrap;word-break:break-word;font-size:11.5px}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+  .kpi{padding:12px 10px}
+  .kpi .v{font-size:22px}
+  .kpi .k{font-size:12px;line-height:1.3}
+  .facts:not(.open) .more{display:none}
+  .more-btn{display:inline-flex;align-items:center;gap:8px;margin:4px 0 16px;padding:0 14px;min-height:40px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--amber);font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .more-btn::after{content:"+";font-size:16px}
+  .more-btn[aria-expanded="true"]::after{content:"-"}
+  .ticker span{font-size:17px;padding:12px 18px;gap:18px}
+  .stat .n{font-size:38px}
+  .hero h1{font-size:clamp(40px,11vw,56px)}
+  .hero p.lede{font-size:17px}
+  .simhead{flex-direction:column;align-items:flex-start}
+  .chips{gap:6px}
+  .card h3{font-size:24px}
+  .head h2{font-size:34px}
+  .contact .wrap{padding-block:72px}
+  [id]{scroll-margin-top:112px}
+  .deepgrid,.gallery,.certs{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .deepgrid::-webkit-scrollbar,.gallery::-webkit-scrollbar,.certs::-webkit-scrollbar{display:none}
+  .deepgrid>*,.gallery>*{flex:0 0 86%;scroll-snap-align:start}
+  .certs>*{flex:0 0 62%;scroll-snap-align:start}
+  .deepgrid figure.wide,.deepgrid .ev{aspect-ratio:4/3}
+  .deepgrid .codecard{aspect-ratio:auto}
+  .swipe{display:block;margin:-4px 0 12px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+}
+.swipe{display:none}
+.headshot img{height:auto;aspect-ratio:4/5;object-position:50% 44%}
+@media (max-width:900px){.headshot{max-width:300px}}
 </style>
 
 </head>
@@ -390,8 +427,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
       </div>
     </div>
     <figure class="headshot">
-      <img src="img/p01.jpg" alt="Portrait of Saleh Alsubaie" fetchpriority="high" decoding="async" width="400" height="400">
-      <span class="hud" aria-hidden="true"><i></i>Riyadh</span><figcaption><b>Saleh Alsubaie</b><span>Mechanical Engineer · IMSIU · Jan 2027</span></figcaption>
+      <img src="img/p25.jpg" alt="Saleh holding his Tuwaiq Academy certificate at the graduation ceremony at LEAP" fetchpriority="high" decoding="async" width="731" height="1300">
+      <span class="hud" aria-hidden="true"><i></i>Tuwaiq graduation · LEAP</span><figcaption><b>Saleh Alsubaie</b><span>Mechanical Engineer · IMSIU · Jan 2027</span></figcaption>
     </figure>
   </div>
 </header>
@@ -495,7 +532,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
     <div class="deep reveal" aria-label="NavPod engineering evidence">
       <div class="mono tag" style="color:var(--amber)">NavPod · engineering file</div>
       <div class="deepgrid">
-        <figure class="shot ev full"><a href="../hardware-architecture-v2.jpg" target="_blank" rel="noopener" aria-label="Open the full-size hardware blueprint"><img loading="lazy" src="../hardware-architecture-v2.jpg" width="1280" height="702" alt="NavPod v2.0-F hardware blueprint: exploded and section views of the pod with the stereo vision pair, Sony IMX477 nav camera, FLIR Lepton thermal imager, Jetson Orin Nano, CubePilot Cube Orange+, ADIS16470 IMU, u-blox ZED-F9P GNSS and Doodle Labs Helix datalink, plus a bill of materials"></a><figcaption>Hardware blueprint · v2.0-F concept layout</figcaption></figure>
+        <figure class="shot ev full"><a href="img/blueprint.jpg" target="_blank" rel="noopener" aria-label="Open the full-size hardware blueprint"><img loading="lazy" src="img/blueprint.jpg" width="1280" height="702" alt="NavPod v2.0-F hardware blueprint: exploded and section views of the pod with the stereo vision pair, Sony IMX477 nav camera, FLIR Lepton thermal imager, Jetson Orin Nano, CubePilot Cube Orange+, ADIS16470 IMU, u-blox ZED-F9P GNSS and Doodle Labs Helix datalink, plus a bill of materials"></a><figcaption>Hardware blueprint · v2.0-F concept layout</figcaption></figure>
         <figure class="shot ev wide"><img loading="lazy" src="img/p06.jpg" alt="SolidWorks 2D drawing of the NavPod shell, 239.79 mm long with a 75 mm body" style="object-fit:contain;background:#fff"><figcaption>SolidWorks drawing · 239.79 mm × Ø75</figcaption></figure>
         <figure class="shot ev"><img loading="lazy" src="img/p07.jpg" alt="SimScale CFD of airflow over the NavPod shell with pressure and velocity colouring" style="object-fit:contain;background:#fff"><figcaption>SimScale CFD · ±600 Pa, to 107 km/h</figcaption></figure>
         <figure class="shot ev"><img loading="lazy" src="img/p08.jpg" alt="Plot of true path, drifting INS path and AI-corrected path reaching the target" style="object-fit:contain;background:#fff"><figcaption>Learned INS drift correction · proof of concept</figcaption></figure>
@@ -775,9 +812,9 @@ r_dot = (p.c7*pb - p.c2*rb)*qb + p.c4*L_aero + p.c8*N_aero;</code></pre>
         <li class="big"><div class="d">Jan 2027</div><div class="e"><b>BSc Mechanical Engineering · Qiddiya</b><span>Graduate from IMSIU, co-op with Fire and Life Safety at Qiddiya</span></div></li>
       </ol>
       <div class="media reveal">
-        <figure class="shot" style="aspect-ratio:4/5"><img loading="lazy" src="img/p25.jpg" alt="Saleh holding his Tuwaiq Academy certificate at the graduation ceremony at LEAP" style="object-position:50% 40%"><figcaption>Tuwaiq graduation · LEAP</figcaption></figure>
+        <figure class="shot" style="aspect-ratio:4/5"><img loading="lazy" src="img/p26.jpg" alt="Drone Systems Development cohort with their fixed-wing UAV" style="object-position:50% 55%"><figcaption>Development cohort · Tuwaiq</figcaption></figure>
         <div class="strip">
-          <figure class="shot"><img loading="lazy" src="img/p26.jpg" alt="Drone Systems Development cohort with their fixed-wing UAV" style="object-position:50% 60%"><figcaption>Development cohort</figcaption></figure>
+          <figure class="shot"><img loading="lazy" src="img/p16.jpg" alt="Orange and red 3D-printed fixed-wing UAV being assembled on a table" style="object-position:50% 50%"><figcaption>Fixed-wing build</figcaption></figure>
           <figure class="shot"><img loading="lazy" src="img/p27.jpg" alt="Arduino circuit with joystick and servo at Electronic Labs" style="object-position:50% 72%"><figcaption>Electronic Labs</figcaption></figure>
         </div>
       </div>
@@ -1174,6 +1211,40 @@ if (cv && hero) {
   }
   requestAnimationFrame(draw);
 }
+}
+</script>
+
+<script>
+{
+/* phones: hint that rows of pictures swipe */
+document.querySelectorAll('.deepgrid,.gallery,.certs').forEach(g => {
+  const t = document.createElement('div'); t.className = 'swipe'; t.setAttribute('aria-hidden', 'true'); t.textContent = 'Swipe for more';
+  g.before(t);
+});
+/* phones: keep role and result in view, the rest one tap away */
+const keep = ['my role', 'result'];
+document.querySelectorAll('dl.facts').forEach((dl, i) => {
+  let hidden = 0;
+  dl.querySelectorAll('dt').forEach(dt => {
+    if (keep.includes(dt.textContent.trim().toLowerCase())) return;
+    dt.classList.add('more');
+    const dd = dt.nextElementSibling;
+    if (dd && dd.tagName === 'DD') dd.classList.add('more');
+    hidden++;
+  });
+  if (!hidden) return;
+  if (!dl.id) dl.id = 'facts-' + i;
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'more-btn';
+  b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', dl.id);
+  b.textContent = 'Full details';
+  b.addEventListener('click', () => {
+    const open = dl.classList.toggle('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.textContent = open ? 'Less' : 'Full details';
+  });
+  dl.after(b);
+});
 }
 </script>
 </body></html>
