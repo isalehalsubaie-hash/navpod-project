@@ -345,7 +345,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
 .log li::before{transition:background .4s,border-color .4s,box-shadow .4s;z-index:1}
 .log li.on::before{background:var(--amber);border-color:var(--amber);box-shadow:0 0 0 4px rgba(242,169,59,.18)}
 .contact{position:relative;overflow:hidden}
-.contact::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-300px;border-radius:50%;background:radial-gradient(circle,rgba(242,169,59,.16),transparent 60%);pointer-events:none}
+.contact{background:radial-gradient(700px circle at 85% 20%,rgba(242,169,59,.13),transparent 70%)}
 .contact h2{font-size:clamp(56px,9vw,128px)!important;line-height:.9}
 .contact .wrap{position:relative}
 .totop{color:var(--muted);text-decoration:none}
@@ -355,6 +355,32 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
   .hero h1 .w>span,.hero .eyebrow,.hero p.lede,.hero .ctas,.headshot{animation:none!important;opacity:1;transform:none}
   .ticker .track,.stat .n.shine,.headshot .hud i{animation:none}
   .progress{display:none}
+}
+
+/* ===== v4 phone pass ===== */
+.more-btn{display:none}
+@media (max-width:560px){
+  .diagram{overflow:visible}
+  .diagram svg{min-width:0}
+  .codecard{overflow:hidden}
+  .codecard pre{white-space:pre-wrap;word-break:break-word;font-size:11.5px}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px}
+  .kpi{padding:12px 10px}
+  .kpi .v{font-size:22px}
+  .kpi .k{font-size:12px;line-height:1.3}
+  .facts:not(.open) .more{display:none}
+  .more-btn{display:inline-flex;align-items:center;gap:8px;margin:4px 0 16px;padding:0 14px;min-height:40px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--amber);font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .more-btn::after{content:"+";font-size:16px}
+  .more-btn[aria-expanded="true"]::after{content:"-"}
+  .ticker span{font-size:17px;padding:12px 18px;gap:18px}
+  .stat .n{font-size:38px}
+  .hero h1{font-size:clamp(40px,11vw,56px)}
+  .hero p.lede{font-size:17px}
+  .simhead{flex-direction:column;align-items:flex-start}
+  .chips{gap:6px}
+  .card h3{font-size:24px}
+  .head h2{font-size:34px}
+  .contact .wrap{padding-block:72px}
 }
 </style>
 
@@ -495,7 +521,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opa
     <div class="deep reveal" aria-label="NavPod engineering evidence">
       <div class="mono tag" style="color:var(--amber)">NavPod · engineering file</div>
       <div class="deepgrid">
-        <figure class="shot ev full"><a href="../hardware-architecture-v2.jpg" target="_blank" rel="noopener" aria-label="Open the full-size hardware blueprint"><img loading="lazy" src="../hardware-architecture-v2.jpg" width="1280" height="702" alt="NavPod v2.0-F hardware blueprint: exploded and section views of the pod with the stereo vision pair, Sony IMX477 nav camera, FLIR Lepton thermal imager, Jetson Orin Nano, CubePilot Cube Orange+, ADIS16470 IMU, u-blox ZED-F9P GNSS and Doodle Labs Helix datalink, plus a bill of materials"></a><figcaption>Hardware blueprint · v2.0-F concept layout</figcaption></figure>
+        <figure class="shot ev full"><a href="img/blueprint.jpg" target="_blank" rel="noopener" aria-label="Open the full-size hardware blueprint"><img loading="lazy" src="img/blueprint.jpg" width="1280" height="702" alt="NavPod v2.0-F hardware blueprint: exploded and section views of the pod with the stereo vision pair, Sony IMX477 nav camera, FLIR Lepton thermal imager, Jetson Orin Nano, CubePilot Cube Orange+, ADIS16470 IMU, u-blox ZED-F9P GNSS and Doodle Labs Helix datalink, plus a bill of materials"></a><figcaption>Hardware blueprint · v2.0-F concept layout</figcaption></figure>
         <figure class="shot ev wide"><img loading="lazy" src="img/p06.jpg" alt="SolidWorks 2D drawing of the NavPod shell, 239.79 mm long with a 75 mm body" style="object-fit:contain;background:#fff"><figcaption>SolidWorks drawing · 239.79 mm × Ø75</figcaption></figure>
         <figure class="shot ev"><img loading="lazy" src="img/p07.jpg" alt="SimScale CFD of airflow over the NavPod shell with pressure and velocity colouring" style="object-fit:contain;background:#fff"><figcaption>SimScale CFD · ±600 Pa, to 107 km/h</figcaption></figure>
         <figure class="shot ev"><img loading="lazy" src="img/p08.jpg" alt="Plot of true path, drifting INS path and AI-corrected path reaching the target" style="object-fit:contain;background:#fff"><figcaption>Learned INS drift correction · proof of concept</figcaption></figure>
@@ -1072,6 +1098,7 @@ const onScroll = () => {
   if (nav) nav.classList.toggle('scrolled', y > 10);
   let cur = null;
   secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * 0.35) cur = s; });
+  if (H > 0 && y >= H - 4) cur = secs[secs.length - 1];
   links.forEach(a => a.classList.toggle('active', !!cur && a.getAttribute('href') === '#' + cur.id));
   if (log) {
     const r = log.getBoundingClientRect(), mid = innerHeight * 0.6;
@@ -1173,6 +1200,35 @@ if (cv && hero) {
   }
   requestAnimationFrame(draw);
 }
+}
+</script>
+
+<script>
+{
+/* phones: keep role and result in view, the rest one tap away */
+const keep = ['my role', 'result'];
+document.querySelectorAll('dl.facts').forEach((dl, i) => {
+  let hidden = 0;
+  dl.querySelectorAll('dt').forEach(dt => {
+    if (keep.includes(dt.textContent.trim().toLowerCase())) return;
+    dt.classList.add('more');
+    const dd = dt.nextElementSibling;
+    if (dd && dd.tagName === 'DD') dd.classList.add('more');
+    hidden++;
+  });
+  if (!hidden) return;
+  if (!dl.id) dl.id = 'facts-' + i;
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'more-btn';
+  b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', dl.id);
+  b.textContent = 'Full details';
+  b.addEventListener('click', () => {
+    const open = dl.classList.toggle('open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.textContent = open ? 'Less' : 'Full details';
+  });
+  dl.after(b);
+});
 }
 </script>
 </body></html>
